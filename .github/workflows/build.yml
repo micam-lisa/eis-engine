@@ -3,6 +3,7 @@ name: Build eis-engine
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   build:
