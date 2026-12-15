@@ -89,6 +89,9 @@ class SoftwareEisController(
         lastTimestampNs = -1
     }
 
+    @Volatile var verboseEnabled: Boolean = true
+    private var sampleCount: Int = 0
+
     override fun onSensorChanged(event: SensorEvent) {
         if (event.sensor.type != Sensor.TYPE_GYROSCOPE) return
         val ts = event.timestamp
@@ -105,6 +108,9 @@ class SoftwareEisController(
             rollRad = roll.step(event.values[2].toDouble(), dtSec),
         )
         csvWriter?.println("${sample.timestampNs},${sample.pitchRad},${sample.yawRad},${sample.rollRad}")
+        if (verboseEnabled && ++sampleCount % 120 == 0) {
+            Log.v(TAG, "V/ gyro #$sampleCount pitch=${sample.pitchRad} yaw=${sample.yawRad} roll=${sample.rollRad}")
+        }
         onCompensation(sample)
     }
 
