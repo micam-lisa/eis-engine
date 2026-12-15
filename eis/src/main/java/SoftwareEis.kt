@@ -38,6 +38,8 @@ data class EisSample(
 class SoftwareEisController(
     context: Context,
     private val onCompensation: (EisSample) -> Unit,
+    alpha: Double = 0.02,
+    maxCompensationRad: Double = 0.06,
 ) : SensorEventListener {
 
     private val sensorManager =
@@ -45,9 +47,9 @@ class SoftwareEisController(
     private val gyroscope: Sensor? =
         sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
 
-    private val pitch = AxisSmoother()
-    private val yaw = AxisSmoother()
-    private val roll = AxisSmoother()
+    private val pitch = AxisSmoother(alpha = alpha, maxCompensationRad = maxCompensationRad)
+    private val yaw = AxisSmoother(alpha = alpha, maxCompensationRad = maxCompensationRad)
+    private val roll = AxisSmoother(alpha = alpha, maxCompensationRad = maxCompensationRad)
 
     private var lastTimestampNs: Long = -1
     private var csvWriter: PrintWriter? = null
